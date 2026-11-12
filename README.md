@@ -2,13 +2,14 @@
 
 Coursework for GEOG-392
 
-Name: Yuhang Xie
+Name: Corinne Cowart
 
 UIN: 132001726
 
 [Homework](homeworks)
+
 |Labs|
-|:- -:|
+|:--:|
 |[lab1](labs/lab1/README.md)|
 |[lab2](labs/lab2/README.md)|
 |[lab3](labs/lab3/README.md)|
