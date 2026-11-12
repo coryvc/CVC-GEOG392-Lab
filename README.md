@@ -11,9 +11,9 @@ UIN: 132001726
 |Labs|
 |:--:|
 |[lab1](labs/Lab1/README.md)|
-|[lab2](labs/Lab2/README.md)|
+|[lab2](labs/Lab2/lab2.py)|
 |[lab3](labs/Lab3/README.md)|
-|[lab4](labs/Lab4/README.md)|
-|[lab5](labs/Lab5/README.md)|
+|[lab4](labs/Lab4/Lab4_392)|
+|[lab5](labs/Lab5)|
 |[lab6](labs/Lab6/README.md)|
 |[lab7](labs/Lab7/README.md)|
