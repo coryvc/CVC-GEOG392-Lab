@@ -1,0 +1,49 @@
+
+import arcpy
+import os
+
+path = os.getcwd()
+path
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+INPUT_DB_PATH = r"C:\Users\Corinne\Downloads\ArcGIS\ArcGIS\Lab4_Data"
+CSV_PATH = r"C:\Users\Corinne\Downloads\ArcGIS\ArcGIS\Lab4_Data\garages.csv"
+OUTPUT_DB_PATH = r"C:\\Users\\Corinne\\Downloads\\ArcGIS\\ArcGIS\\Lab4_Data\\output.gdb"
+
+arcpy.env.workspace = INPUT_DB_PATH
+
+arcpy.management.CreateFileGDB(INPUT_DB_PATH, "output.gdb")
+
+Lab4= arcpy.management.MakeXYEventLayer(r'C:\Users\Corinne\Downloads\ArcGIS\ArcGIS\Lab4_Data\garages.csv', 
+    'X',
+    'Y',
+    'garagefeature')
+
+arcpy.FeatureClassToGeodatabase_conversion(Lab4,r"C:\Users\Corinne\Downloads\ArcGIS\ArcGIS\Lab4_Data\output.gdb")
+
+Campus = r'C:\Users\Corinne\Downloads\ArcGIS\ArcGIS\Lab4_Data\Campus.gdb\Structures' 
+Structures = r'C:\Users\Corinne\Downloads\ArcGIS\ArcGIS\Lab4_Data\output.gdb\structure' 
+arcpy.Copy_management(Campus, Structures)
+
+spatial_ref = arcpy.Describe(r'C:\Users\Corinne\Downloads\ArcGIS\ArcGIS\Lab4_Data\output.gdb\structure').spatialReference
+arcpy.Project_management(r'C:\Users\Corinne\Downloads\ArcGIS\ArcGIS\Lab4_Data\output.gdb\garagefeature',
+    r'C:\Users\Corinne\Downloads\ArcGIS\ArcGIS\Lab4_Data\output.gdb\garagereprojection',
+    spatial_ref)
+
+garages_buffered = arcpy.Buffer_analysis(
+    r'C:\Users\Corinne\Downloads\ArcGIS\ArcGIS\Lab4_Data\output.gdb\garagereprojection',
+    r'C:\Users\Corinne\Downloads\ArcGIS\ArcGIS\Lab4_Data\output.gdb\buffer',
+    150)
+
+arcpy.Intersect_analysis(
+    [r'C:\Users\Corinne\Downloads\ArcGIS\ArcGIS\Lab4_Data\output.gdb\buffer',
+    r'C:\Users\Corinne\Downloads\ArcGIS\ArcGIS\Lab4_Data\output.gdb\structure'],
+    r'C:\Users\Corinne\Downloads\ArcGIS\ArcGIS\Lab4_Data\output.gdb\intersect',
+    'All')
+
+arcpy.TableToTable_conversion(
+    r'C:\Users\Corinne\Downloads\ArcGIS\ArcGIS\Lab4_Data\output.gdb\intersect.dbf',
+    r'C:\Users\Corinne\Downloads\ArcGIS\ArcGIS\Lab4_Data',
+    'intersect.csv')
+
+print("Code Successful")
